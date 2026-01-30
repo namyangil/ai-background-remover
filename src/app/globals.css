@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #030303;
+  --color-foreground: #ffffff;
+  
+  --color-neon-cyan: #00f2ff;
+  --color-neon-purple: #7000ff;
+  --color-neon-pink: #ff00e5;
+  
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-surface-hover: rgba(255, 255, 255, 0.1);
+  
+  --shadow-neon-cyan: 0 0 15px rgba(0, 242, 255, 0.5);
+  --shadow-neon-purple: 0 0 15px rgba(112, 0, 255, 0.5);
+}
+
+:root {
+  --background: #030303;
+  --foreground: #ffffff;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .glass-hover {
+    transition: all 0.3s ease;
+  }
+  
+  .glass-hover:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  }
+
+  .neon-border-cyan {
+    border: 1px solid var(--color-neon-cyan);
+    box-shadow: var(--shadow-neon-cyan);
+  }
+
+  .neon-border-purple {
+    border: 1px solid var(--color-neon-purple);
+    box-shadow: var(--shadow-neon-purple);
+  }
+  
+  .bg-grid {
+    background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+}
